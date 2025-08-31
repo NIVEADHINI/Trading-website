@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Nav Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+<style>
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: black; /* Deep purple background */
+  color: white;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: transparent;
+}
+
+/* Left Logo */
+.nav-left .logo {
+  height: 3%;
+  margin-right: 20px;
+}
+
+/* Center Nav Items */
+.nav-center a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-size: 25px;
+  transition: opacity 0.3s ease;
+}
+
+.nav-center a:hover {
+  opacity: 0.7;
+}
+
+/* Right Account Icon */
+.nav-right .account-icon {
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-right .account-icon:hover {
+  transform: scale(1.1);
+}
+/* Base Footer Styles */
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 20px 20px;
+  border: 2PX solid white;
+}
+
+/* Footer Container */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Left Section */
+.footer-left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.footer-title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.social-icons img {
+  width: 55px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* Menu Columns */
+.footer-menus {
+  display: flex;
+  flex: 2;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.menu-column {
+  min-width: 150px;
+}
+
+.menu-column h4 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.menu-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-column ul li {
+  margin-bottom: 8px;
+}
+
+.menu-column ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.menu-column ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Newsletter Section */
+.footer-newsletter {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-newsletter h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.newsletter-box {
+  display: flex;
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 5px 10px;
+  margin-bottom: 15px;
+}
+
+.newsletter-box input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  flex: 1;
+  font-size: 16px;
+  border-radius: 25px;
+}
+
+.newsletter-box button {
+  background-color: #BAFD02;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.newsletter-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 15px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-menus {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .newsletter-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter-box input,
+  .newsletter-box button {
+    width: 100%;
+    border-radius: 10px;
+  }
+}
+.hero-banner {
+  background-image: url('hban.jpeg');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 20px;
+  position: relative;
+  color: #fff;
+}
+
+.banner-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 12px;
+}
+
+.banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.banner-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.banner-right {
+  flex: 1;
+  text-align: center;
+}
+
+.right-image {
+  width: 500px;
+  height: auto;
+  border-radius: 20px;
+}
+
+.banner-tagline {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.white-text {
+  color: #fff;
+}
+
+.green-text {
+  color: #bafd01;
+}
+
+.banner-title {
+  font-size: 32px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.green-divider {
+  border: none;
+  border-top: 3px solid #bafd01;
+  width: 60%;
+  margin-bottom: 20px;
+}
+
+.user-icons {
+  display: flex;
+  align-items: center;
+  gap: -10px;
+  margin-top: 20px;
+  position: relative;
+}
+
+.user-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  margin-left: -10px;
+}
+
+.user-label {
+  margin-left: 20px;
+  font-size: 20px;
+  color: #bafd01;
+  font-weight: bold;
+}
+
+/* Corner Circles */
+.corner-circles {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.circle-outer {
+  width: 80px;
+  height: 80px;
+  background-color: #bafd01;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle-inner {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow {
+  color: #bafd01;
+  font-size: 16px;
+}
+
+.corner-text {
+  font-size: 14px;
+  color: #bafd01;
+  font-weight: bold;
+}
+.anniversary-section {
+  height: 100vh;
+  background-color: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing Surface */
+.glow-surface {
+  position: absolute;
+  bottom: 40%;
+  width: 300px;
+  height: 80px;
+  background: radial-gradient(circle, #bafd01 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+}
+
+/* Number Wrapper */
+.number-wrapper {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* 3D Metallic Number */
+.number-3d {
+  font-size: 360px;
+  font-weight: bold;
+  color: silver;
+  text-shadow:
+    11px 8px 0 #bafd01,
+    12px 4px 10px rgba(255, 255, 0, 0.4),
+    -4px -4px 1px #fff;
+  transform: rotateX(7deg) rotateY(-5deg);
+}
+
+/* Thin Horizontal Line */
+.line-accent {
+  width: 120px;
+  height: 4px;
+  background-color: white;
+  margin: 20px auto 0;
+}
+.expertise-section {
+  background-color: #0d0d0d;
+  padding: 60px 20px;
+  color: #fff;
+}
+.expertise-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.expertise-text {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+}
+
+.expertise-text p {
+  font-size: 28px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.white-text {
+  color: #fff;
+}
+
+.green-text {
+  color: #bafd02;
+  font-weight: bold;
+}
+
+.expertise-image {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+}
+
+.expertise-image img {
+  width: 120%;
+  max-width: 400px;
+  border-radius: 12px;
+  }
+  .trust-section {
+  background-color: #0d0d0d;
+  padding: 60px 20px;
+  color: #fff;
+}
+
+.trust-container {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  text-align: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.trust-left h2 {
+  font-size: 32px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.trust-center p {
+  font-size: 20px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.green {
+  color: #bafd02;
+}
+
+.white {
+  color: #fff;
+}
+
+.traco {
+  font-weight: bold;
+  font-size: 34px;
+}
+.card-section {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: black;
+}
+
+.card-row {
+  display: flex;
+  gap: 0;
+  align-items: flex-end;
+}
+
+.card {
+  width: 280px;
+  height: 300px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.card-dark {
+  background-color: #1c1c1c;
+  color: white;
+}
+
+.card-green {
+  background-color:#BAFD02;
+  color: black;
+}
+
+.elevated {
+  transform: translateY(-20px);
+  z-index: 1;
+}
+
+.card-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.card-label.green {
+  color: #BAFD02;
+}
+
+.card-label.black {
+  color: black;
+}
+
+.card-center-text {
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-top: 40px;
+}
+
+.card-footer {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.how-it-works {
+  background-color: #000;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.section-title {
+  color: white;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.steps-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.step-card {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #bafd02;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 3;
+}
+
+.circle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.step-text {
+  color: #bafd02;
+  font-size: 17px;
+}
+
+.step-text h3 {
+  color: white;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+/* Shared horizontal connector line */
+.shared-line {
+  position: absolute;
+  top: 160px; /* adjust to align with image center */
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background-color: green;
+  z-index: 1;
+}
+.centered-image-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+}
+
+.curved-image {
+  width: 1000px;
+  height: 700px;
+  overflow: hidden;
+  border-radius: 40px;
+  box-shadow: 0 0 30px rgba(186, 253, 2, 0.4);
+  border: 6px solid #bafd02;
+}
+
+.curved-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.community-section {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #000;
+  color: #fff;
+}
+
+.section-header h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.section-header .green {
+  color: #bafd02;
+}
+
+.section-header .white {
+  color: #fff;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #bafd02;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-item {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.curved {
+  border-radius: 30px;
+  border: 4px solid #bafd02;
+  box-shadow: 0 0 20px rgba(186, 253, 2, 0.3);
+}
+
+.span-two {
+  grid-column: span 2;
+}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo" />
+    </div>
+    <nav class="nav-center">
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="blog.html">Blogs</a>
+      <a href="be.html">Become a Partner</a>
+    </nav>
+    <div class="nav-right">
+      <a href="acc.html">
+        <img src="ac.png" alt="Account" class="account-icon" />
+      </a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+  <div class="banner-overlay">
+
+    <div class="banner-content">
+      <!-- Left Side -->
+      <div class="banner-left">
+        <h2 class="banner-tagline">
+          <span class="white-text">Keep Your Money Safe</span>
+          <span class="green-text">!!!</span>
+        </h2>
+
+        <h1 class="banner-title">
+          Build Confidence With<br>
+          Every Single Trade.<br>
+          Invest for your Future
+        </h1>
+
+        <hr class="green-divider" />
+
+        <!-- Overlapping Circles -->
+        <div class="user-icons">
+          <img src="hb1.jfif" class="user-circle" />
+          <img src="hb2.jpeg" class="user-circle" />
+          <img src="hb5.jpg" class="user-circle" />
+          <img src="hb3.png" class="user-circle" />
+          <img src="hb4.png" class="user-circle" />
+          <span class="user-label"> 500+ Realtime Users</span>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="banner-right">
+        <img src="hban1.png" alt="Trading Visual" class="right-image" />
+      </div>
+
+      <!-- Corner Circles -->
+    <div class="corner-circles">
+      <div class="circle-outer">
+        <div class="circle-inner">
+          <span class="arrow">➤</span>
+        </div>
+      </div>
+      <p class="corner-text">Your Trading JOURNEY Started Here…</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="anniversary-section">
+  <div class="glow-surface"></div>
+  <div class="number-wrapper">
+    <h1 class="number-3d">20</h1>
+    <div class="line-accent"></div>
+  </div>
+</section>
+
+<section class="expertise-section">
+  <div class="expertise-container">
+     <!-- Left Text Block -->
+    <div class="expertise-text">
+      <p>
+        <span class="white-text">
+          20 years of industry expertise, we've empowered thousands of traders to take control of their financial future. Our platform
+          combines proven experience with cutting-edge tools to help you trade smarter, faster, and more confidently.
+        </span>
+        <span class="green-text">(TRACO)</span>
+      </p>
+    </div>
+<!-- Right Image Block -->
+    <div class="expertise-image">
+      <img src="hco1.png" alt="Trading Visual" />
+    </div>
+ </div>
+</section>
+<section class="trust-section">
+  <div class="trust-container">
+
+    <!-- Left Side Text -->
+    <div class="trust-left">
+      <h2>
+        <span class="green">Your</span> <span class="white">Trusted</span><br>
+        <span class="green">Partners of</span> 
+        <span class="traco">
+          <span class="white">TRACO</span><span class="green">.</span>
+        </span>
+      </h2>
+    </div>
+
+    <!-- Center Text -->
+    <div class="trust-center">
+      <p>Built on trust. Driven by result.<br>Your partner in every market move.</p>
+    </div>
+</div>
+</section>
+
+<section class="card-section">
+  <div class="card-row">
+    <!-- Card 01 -->
+    <div class="card card-dark">
+      <div class="card-label green">01.</div>
+      <div class="card-center-text">Service For Any<br>Level of Expertise.</div>
+    </div>
+
+    <!-- Card 02 -->
+    <div class="card card-green elevated">
+      <div class="card-label black">02.</div>
+      <div class="card-center-text">
+        Title – Industries Best Practices
+        <p>
+          We follow the industry's best practies to ensure security,<br>
+          transparency, and performance at every level.<br>
+          From advanced risk management to ........
+        </p>
+      </div>
+      <div class="card-footer">Learn More —&gt;</div>
+    </div>
+
+    <!-- Card 03 -->
+    <div class="card card-dark">
+      <div class="card-label green">03.</div>
+      <div class="card-center-text">Protected By<br>Insurance</div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2 class="section-title">How it works?</h2>
+  <div class="steps-row">
+
+    <!-- Column 1: Apply -->
+    <div class="step-card">
+      <div class="circle-image">
+        <img src="hh1.png" alt="Apply">
+      </div>
+      <div class="step-text">
+        <h3>Apply</h3>
+        <p>Join thousand of traders who trust our platform every day</p>
+      </div>
+    </div>
+
+    <!-- Column 2: Assessments -->
+    <div class="step-card">
+      <div class="step-text">
+        <h3>Assessments</h3>
+        <p>Take our short assessment to discover your trading style, risk tolerance, and the tools that fit you best</p>
+      </div>
+      <div class="circle-image">
+        <img src="hh2.png" alt="Assessments">
+      </div>
+    </div>
+
+    <!-- Column 3: Get Funded -->
+    <div class="step-card">
+      <div class="circle-image">
+        <img src="hh3.png" alt="Get Funded">
+      </div>
+      <div class="step-text">
+        <h3>Get Funded</h3>
+        <p>Trade with our capital and keep up to 90% of the profits.</p>
+      </div>
+    </div>
+
+    <!-- Column 4: Trade & Grow -->
+    <div class="step-card">
+      <div class="step-text">
+        <h3>Trade & Grow</h3>
+        <p>Whether you're just starting or scaling up, our tools, support, and funding help you grow with confidence.</p>
+      </div>
+      <div class="circle-image">
+        <img src="hh4.png" alt="Trade & Grow">
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="centered-image-section">
+  <div class="curved-image">
+    <img src="hhc1.png" alt="Centered Visual">
+  </div>
+</section>
+
+<section class="community-section">
+  <div class="section-header">
+    <h1>
+      <span class="white">Build a </span>
+      <span class="green">Strong </span>
+      <span class="white">Community</span>
+    </h1>
+    <p class="green">
+      Join a global network of passionate traders. Share strategies, learn from experts, and grow together in a supportive, success-driven environment.
+    </p>
+  </div>
+
+  <div class="image-grid">
+    <!-- Row 1 -->
+    <div class="grid-item curved"><img src="ta1.png" alt="Image 1"></div>
+    <div class="grid-item curved"><img src="ta2.png" alt="Image 2"></div>
+    <div class="grid-item curved"><img src="ta3.jfif" alt="Image 3"></div>
+
+    <!-- Row 2 -->
+    <div class="grid-item"><img src="ta4.png" alt="Image 4"></div>
+    <div class="grid-item span-two curved"><img src="ta5.jpg" alt="Image 5"></div>
+  </div>
+</section>
+
+</body>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Left Section -->
+    <div class="footer-left">
+      <img src="logo.png" alt="Logo" class="footer-logo" />
+      <h3 class="footer-title">Get in Touch</h3>
+      <div class="social-icons">
+        <img src="face.png" alt="Facebook" />
+        <img src="tw.png" alt="Twitter" />
+        <img src="ins.png" alt="Instagram" />
+      </div>
+    </div>
+
+    <!-- Menu Sections -->
+    <div class="footer-menus">
+      <div class="menu-column">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Trade Investor</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">Market Explore</a></li>
+          <li><a href="#">Ready Token</a></li>
+          <li><a href="#">Main Option</a></li>
+          <li><a href="#">File Checking</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">FAQ's</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Doc</a></li>
+          <li><a href="#">Press Kit</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter your Email" />
+        <button>Subscribe</button>
+      </div>
+      <p class="newsletter-note">
+        NFT'S are Transforming the way<br>
+        Commerce is Transacted.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 YourBrand. All rights reserved.</p>
+  </div>
+</footer>
+</html>

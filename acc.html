@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Nav Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+<style>
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: black; /* Deep purple background */
+  color: white;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: transparent;
+}
+
+/* Left Logo */
+.nav-left .logo {
+  height: 3%;
+  margin-right: 20px;
+}
+
+/* Center Nav Items */
+.nav-center a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-size: 25px;
+  transition: opacity 0.3s ease;
+}
+
+.nav-center a:hover {
+  opacity: 0.7;
+}
+
+/* Right Account Icon */
+.nav-right .account-icon {
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-right .account-icon:hover {
+  transform: scale(1.1);
+}
+/* Base Footer Styles */
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 20px 20px;
+  border: 2PX solid white;
+}
+
+/* Footer Container */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Left Section */
+.footer-left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.footer-title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.social-icons img {
+  width: 55px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* Menu Columns */
+.footer-menus {
+  display: flex;
+  flex: 2;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.menu-column {
+  min-width: 150px;
+}
+
+.menu-column h4 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.menu-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-column ul li {
+  margin-bottom: 8px;
+}
+
+.menu-column ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.menu-column ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Newsletter Section */
+.footer-newsletter {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-newsletter h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.newsletter-box {
+  display: flex;
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 5px 10px;
+  margin-bottom: 15px;
+}
+
+.newsletter-box input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  flex: 1;
+  font-size: 16px;
+  border-radius: 25px;
+}
+
+.newsletter-box button {
+  background-color: #BAFD02;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.newsletter-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 15px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-menus {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .newsletter-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter-box input,
+  .newsletter-box button {
+    width: 100%;
+    border-radius: 10px;
+  }
+}
+.auth-section {
+  padding: 60px 20px;
+  background-color: black;
+}
+
+.auth-container {
+  display: flex;
+  max-width: 1000px;
+  margin: auto;
+  background-color: black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.auth-image {
+  flex: 1;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.auth-forms {
+  flex: 1;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.form-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.highlight {
+  color: #bafd02;
+}
+
+.input-box {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font-size: 16px;
+}
+
+.form-footer {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+}
+
+.btn-dark {
+  background-color: #333;
+  color: #fff;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.switch-text {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.switch-link {
+  color: #bafd02;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.form-login,
+.form-register {
+  display: none;
+}
+
+.form-login.active,
+.form-register.active {
+  display: block;
+}
+.auth-forms label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #bafd02; /* TRACO green */
+}
+@media (max-width: 1024px) {
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .auth-image {
+    height: 300px;
+  }
+
+  .auth-image img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+  }
+
+  .auth-forms {
+    padding: 30px 20px;
+  }
+
+  .form-title {
+    font-size: 26px;
+  }
+
+  .input-box {
+    font-size: 15px;
+  }
+
+  .btn-dark {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-section {
+    padding: 40px 10px;
+  }
+
+  .form-title {
+    font-size: 24px;
+  }
+
+  .input-box {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .btn-dark {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .switch-text {
+    font-size: 14px;
+  }
+
+  .forgot-link {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-forms {
+    padding: 20px 15px;
+  }
+
+  .form-title {
+    font-size: 22px;
+  }
+
+  .input-box {
+    font-size: 13px;
+  }
+
+  .btn-dark {
+    font-size: 13px;
+  }
+
+  .switch-text {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo" />
+    </div>
+    <nav class="nav-center">
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="blog.html">Blogs</a>
+      <a href="be.html">Become a Partner</a>
+    </nav>
+    <div class="nav-right">
+      <a href="acc.html">
+        <img src="ac.png" alt="Account" class="account-icon" />
+      </a>
+    </div>
+  </header>
+  <section class="auth-section">
+  <div class="auth-container">
+    <!-- Left Side Image -->
+    <div class="auth-image">
+      <img src="acp1.png" alt="Login Illustration" />
+    </div>
+
+    <!-- Right Side Forms -->
+    <div class="auth-forms">
+      <!-- Login Form -->
+      <div class="form-login active">
+        <h2 class="form-title"><span class="highlight">Login</span></h2>
+
+        <label for="login-email">E-mail Id</label>
+        <input type="email" id="login-email" class="input-box" />
+
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" class="input-box" />
+
+        <div class="form-footer">
+          <a href="#" class="forgot-link">Forget Your Password?</a>
+        </div>
+
+       <button class="btn-dark" onclick="window.location.href='home.html'">Login</button>
+
+        <p class="switch-text">
+          New Customer? <span onclick="toggleForm()" class="switch-link">Create Your Account</span>
+        </p>
+      </div>
+
+      <!-- Register Form -->
+      <div class="form-register">
+        <h2 class="form-title"><span class="highlight">Register</span></h2>
+
+        <label for="reg-name">Name</label>
+        <input type="text" id="reg-name" class="input-box" />
+
+        <label for="reg-mobile">Mobile No</label>
+        <input type="text" id="reg-mobile" class="input-box" />
+
+        <label for="reg-email">E-mail Id</label>
+        <input type="email" id="reg-email" class="input-box" />
+
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" class="input-box" />
+
+        <label for="reg-confirm">Confirm Password</label>
+        <input type="password" id="reg-confirm" class="input-box" />
+
+        <button class="btn-dark" onclick="toggleForm()">Register</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Select both forms
+  const loginForm = document.querySelector('.form-login');
+  const registerForm = document.querySelector('.form-register');
+
+  // Function to show Register and hide Login
+  function showRegisterForm() {
+    loginForm.classList.remove('active');
+    registerForm.classList.add('active');
+  }
+
+  // Function to show Login and hide Register
+  function showLoginForm() {
+    registerForm.classList.remove('active');
+    loginForm.classList.add('active');
+  }
+
+  // Attach click handlers
+  document.querySelector('.switch-link').addEventListener('click', showRegisterForm);
+  document.querySelector('.btn-dark[onclick="toggleForm()"]').addEventListener('click', showLoginForm);
+</script>
+</body>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Left Section -->
+    <div class="footer-left">
+      <img src="logo.png" alt="Logo" class="footer-logo" />
+      <h3 class="footer-title">Get in Touch</h3>
+      <div class="social-icons">
+        <img src="face.png" alt="Facebook" />
+        <img src="tw.png" alt="Twitter" />
+        <img src="ins.png" alt="Instagram" />
+      </div>
+    </div>
+
+    <!-- Menu Sections -->
+    <div class="footer-menus">
+      <div class="menu-column">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Trade Investor</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">Market Explore</a></li>
+          <li><a href="#">Ready Token</a></li>
+          <li><a href="#">Main Option</a></li>
+          <li><a href="#">File Checking</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">FAQ's</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Doc</a></li>
+          <li><a href="#">Press Kit</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter your Email" />
+        <button>Subscribe</button>
+      </div>
+      <p class="newsletter-note">
+        NFT'S are Transforming the way<br>
+        Commerce is Transacted.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 YourBrand. All rights reserved.</p>
+  </div>
+</footer>
+</html>

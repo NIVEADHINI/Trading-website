@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Nav Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+<style>
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: black; /* Deep purple background */
+  color: white;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: transparent;
+}
+
+/* Left Logo */
+.nav-left .logo {
+  height: 3%;
+  margin-right: 20px;
+}
+
+/* Center Nav Items */
+.nav-center a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-size: 25px;
+  transition: opacity 0.3s ease;
+}
+
+.nav-center a:hover {
+  opacity: 0.7;
+}
+
+/* Right Account Icon */
+.nav-right .account-icon {
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-right .account-icon:hover {
+  transform: scale(1.1);
+}
+/* Base Footer Styles */
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 20px 20px;
+  border: 2PX solid white;
+}
+
+/* Footer Container */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Left Section */
+.footer-left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.footer-title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.social-icons img {
+  width: 55px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* Menu Columns */
+.footer-menus {
+  display: flex;
+  flex: 2;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.menu-column {
+  min-width: 150px;
+}
+
+.menu-column h4 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.menu-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-column ul li {
+  margin-bottom: 8px;
+}
+
+.menu-column ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.menu-column ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Newsletter Section */
+.footer-newsletter {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-newsletter h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.newsletter-box {
+  display: flex;
+  background-color: #fff;
+  border-radius: 25px;
+  padding: 5px 10px;
+  margin-bottom: 15px;
+}
+
+.newsletter-box input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  flex: 1;
+  font-size: 16px;
+  border-radius: 25px;
+}
+
+.newsletter-box button {
+  background-color: #BAFD02;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.newsletter-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 15px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-menus {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .newsletter-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter-box input,
+  .newsletter-box button {
+    width: 100%;
+    border-radius: 10px;
+  }
+}
+.banner-section {
+  background-color: #000;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.banner-container {
+  position: relative;
+  display: inline-block;
+}
+
+.banner-image {
+  width: 1300px;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: Arial, sans-serif;
+  font-size: 52px;
+  font-weight: bold;
+  display: flex;
+  gap: 10px;
+}
+
+.about-text {
+  color: #000;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.traco-text {
+  color: #bafd02;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+@media (max-width: 768px) {
+  .banner-image {
+    width: 80%;
+    border-radius: 15px;
+  }
+
+  .banner-text {
+    font-size: 24px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .about-text,
+  .traco-text {
+    padding: 4px 8px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-image {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .banner-text {
+    font-size: 20px;
+    gap: 4px;
+  }
+
+  .about-text,
+  .traco-text {
+    font-size: 18px;
+    padding: 3px 6px;
+  }
+}
+.about-section {
+  background-color: #000;
+  color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-title {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.title-white {
+  color: #fff;
+}
+
+.title-green {
+  color: #bafd02;
+}
+
+.about-description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fff;
+}
+.mission-vision-section {
+  background-color: #000;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  align-items: center;
+}
+
+.block-container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+}
+
+.image-wrapper {
+  position: relative;
+}
+
+.block-image {
+  width: 60%;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+}
+
+.info-card {
+  position: absolute;
+  background-color: #f0f0f0;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-right {
+  top: 20px;
+  right: 20px;
+}
+
+.card-left {
+  top: 20px;
+  left: 20px;
+}
+
+.info-card h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Optional reverse layout for second block */
+.reverse .image-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+.section-why-traco {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #000;
+  color: #fff;
+}
+
+.title-why-traco {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.brand-highlight {
+  color: #bafd02;
+}
+
+.traco-card-row {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.traco-feature-card {
+  background-color: #e0e0e0;
+  color: #000;
+  width: 220px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.traco-feature-card p {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <img src="logo.png" alt="Logo" class="logo" />
+    </div>
+    <nav class="nav-center">
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="blog.html">Blogs</a>
+      <a href="be.html">Become a Partner</a>
+    </nav>
+    <div class="nav-right">
+      <a href="acc.html">
+        <img src="ac.png" alt="Account" class="account-icon" />
+      </a>
+    </div>
+  </header>
+
+<section class="banner-section">
+  <div class="banner-container">
+    <img src="aban.jpg" alt="Banner Image" class="banner-image" />
+    <div class="banner-text">
+      <span class="about-text">About</span>
+      <span class="traco-text">TRACO</span>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="about-container">
+    <h2 class="about-title">
+      <span class="title-white">Who are</span>
+      <span class="title-green">We?</span>
+    </h2>
+    <p class="about-description">
+      With over 20 years of experience in the financial markets, we're more than just a trading platform — we're a trusted partner in your trading journey.<br>
+      Built on transparency, performance, and community, we're here to help you trade smarter and grow stronger — every step of the way.
+    </p>
+  </div>
+</section>
+
+<section class="mission-vision-section">
+  <!-- Mission Block -->
+  <div class="block-container">
+    <div class="image-wrapper">
+      <img src="abc1.png" alt="Mission Image" class="block-image" />
+      <div class="info-card card-right">
+        <h3>Our Mission</h3>
+        <p>
+          Our mission is to empower traders of all<br>
+          levels with cutting-edge tools, expert<br>
+          guidance, and funding opportunities that<br>
+          unlock real potential.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vision Block -->
+  <div class="block-container reverse">
+    <div class="image-wrapper">
+      <img src="abc1.png" alt="Vision Image" class="block-image" />
+      <div class="info-card card-left">
+        <h3>Our Vision</h3>
+        <p>
+          We envision a future where financial<br>
+          opportunity is accessible, transparent, and<br>
+          driven by innovation — empowering traders<br>
+          to grow, connect, and succeed<br>
+          on their own terms.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-why-traco">
+  <h2 class="title-why-traco">
+    Why choose <span class="brand-highlight">TRACO</span>
+  </h2>
+
+  <div class="traco-card-row">
+    <div class="traco-feature-card">
+      <img src="ab1.png" alt="Research Icon" class="feature-icon" />
+      <p>Research &<br>Recommended Stock</p>
+    </div>
+
+    <div class="traco-feature-card">
+      <img src="ab2.png" alt="Community Icon" class="feature-icon" />
+      <p>Join Our Community<br>of 5 Million +<br>Happy Investors</p>
+    </div>
+
+    <div class="traco-feature-card">
+      <img src="ab3.png" alt="Platform Icon" class="feature-icon" />
+      <p>Invest in<br>All-in-One Platform</p>
+    </div>
+
+    <div class="traco-feature-card">
+      <img src="ab4.png" alt="Branches Icon" class="feature-icon" />
+      <p>Get personalized<br>service at 160+<br>branches in India</p>
+    </div>
+  </div>
+</section>
+
+</body>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Left Section -->
+    <div class="footer-left">
+      <img src="logo.png" alt="Logo" class="footer-logo" />
+      <h3 class="footer-title">Get in Touch</h3>
+      <div class="social-icons">
+        <img src="face.png" alt="Facebook" />
+        <img src="tw.png" alt="Twitter" />
+        <img src="ins.png" alt="Instagram" />
+      </div>
+    </div>
+
+    <!-- Menu Sections -->
+    <div class="footer-menus">
+      <div class="menu-column">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Trade Investor</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">Market Explore</a></li>
+          <li><a href="#">Ready Token</a></li>
+          <li><a href="#">Main Option</a></li>
+          <li><a href="#">File Checking</a></li>
+        </ul>
+      </div>
+      <div class="menu-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">FAQ's</a></li>
+          <li><a href="#">Blogs</a></li>
+          <li><a href="#">Doc</a></li>
+          <li><a href="#">Press Kit</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter your Email" />
+        <button>Subscribe</button>
+      </div>
+      <p class="newsletter-note">
+        NFT'S are Transforming the way<br>
+        Commerce is Transacted.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 YourBrand. All rights reserved.</p>
+  </div>
+</footer>
+</html>
